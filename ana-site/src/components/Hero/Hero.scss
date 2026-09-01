@@ -1,0 +1,73 @@
+@use '../../styles/tokens' as *;
+
+.hero {
+  padding: $space-2xl 0 $space-xl;
+  opacity: 0;
+  animation: hero-rise 0.9s ease-out forwards;
+
+  @media (max-width: $bp-mobile) {
+    padding: $space-xl 0 $space-lg;
+  }
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: $space-xl;
+  align-items: center;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    gap: $space-lg;
+  }
+}
+
+.hero__kicker {
+  font-size: 15px;
+  color: $accent;
+  font-weight: 500;
+  margin: 0 0 18px;
+}
+
+.hero__title {
+  font-size: clamp(38px, 5.5vw, 56px);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  margin-bottom: 22px;
+}
+
+.hero__lede {
+  font-size: 18px;
+  max-width: 52ch;
+  margin-bottom: 36px;
+}
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero__photo {
+  width: 100%;
+}
+
+.hero__photo-placeholder {
+  aspect-ratio: 4 / 5;
+  border-radius: $radius;
+  background: $bg-alt;
+  border: 1px dashed $line;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    font-size: 14px;
+    color: $muted;
+  }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,37 @@
+import './Story.scss';
+
+export default function Story() {
+  return (
+    <section className="story section" id="historia">
+      <div className="container">
+        <h2 className="section-title">Minha história</h2>
+        <div className="story__text">
+          <p>
+            Sou Ana Kethylen Sousa Fernandes, quase formada em Ciência da
+            Computação pela UFCG. Mas minha trajetória não começou — nem se
+            resume — a uma sala de aula de exatas.
+          </p>
+          <p>
+            Comecei como educadora social na Associação de Juventudes Cultura
+            e Cidadania (AJURCC), ensinando informática básica a jovens e
+            adultos, inclusive em comunidades de povos originários da
+            Paraíba. Foi ali que entendi que tecnologia só transforma quando
+            chega a quem mais precisa dela — e que ensinar é, antes de tudo,
+            um ato de escuta.
+          </p>
+          <p>
+            Levei essa mesma lógica para dentro da universidade: três anos no
+            IEEE Women in Engineering da UFCG, onde fui de webmaster a
+            presidente, e para a tutoria de uma trilha de front-end, formando
+            outras duas turmas através de uma parceria entre a AJURCC, a
+            Softex e o MCTI.
+          </p>
+          <p>
+            Hoje, sigo dividindo meu tempo entre o código e a comunidade —
+            porque aprendi que uma coisa alimenta a outra.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

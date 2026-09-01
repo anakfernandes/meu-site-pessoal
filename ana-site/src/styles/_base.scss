@@ -1,0 +1,114 @@
+@use 'tokens' as *;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: $bg;
+  color: $ink;
+  font-family: $font-body;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: $font-display;
+  font-weight: 500;
+  color: $ink;
+  margin: 0;
+}
+
+p {
+  margin: 0 0 $space-sm;
+  color: $ink-soft;
+  max-width: 62ch;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.section {
+  padding: $space-2xl 0;
+  border-top: 1px solid $line;
+
+  @media (max-width: $bp-mobile) {
+    padding: $space-xl 0;
+  }
+}
+
+.section-title {
+  font-size: 28px;
+  margin-bottom: $space-lg;
+}
+
+.section-lede {
+  font-size: 16.5px;
+  margin-bottom: $space-lg;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  border: 1px solid $line;
+  color: $ink;
+  background: $card;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $accent;
+    transform: translateY(-1px);
+  }
+
+  &--primary {
+    background: $accent;
+    color: $bg;
+    border-color: $accent;
+
+    &:hover {
+      background: $accent-dark;
+    }
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

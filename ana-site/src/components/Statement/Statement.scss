@@ -1,0 +1,35 @@
+@use '../../styles/tokens' as *;
+
+.statement {
+  padding: $space-xl 0 $space-2xl;
+  border-top: 1px solid $line;
+
+  &__text {
+    font-family: $font-display;
+    font-style: italic;
+    font-size: clamp(24px, 3.4vw, 34px);
+    line-height: 1.4;
+    color: $ink;
+    max-width: 34ch;
+    margin: 0 0 32px;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+
+    a {
+      font-size: 15px;
+      font-weight: 500;
+      color: $accent;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+
+      &:hover {
+        border-color: $accent;
+      }
+    }
+  }
+}

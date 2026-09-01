@@ -1,0 +1,31 @@
+@use '../../styles/tokens' as *;
+
+.quotes__list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.quote {
+  margin: 0;
+  padding: 30px 32px;
+  background: $bg-alt;
+  border-left: 3px solid $accent-warm;
+  border-radius: 0 $radius $radius 0;
+
+  p {
+    font-family: $font-display;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.5;
+    color: $ink;
+    margin: 0 0 12px;
+    max-width: 48ch;
+  }
+
+  cite {
+    font-style: normal;
+    font-size: 13.5px;
+    color: $muted;
+  }
+}
