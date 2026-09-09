@@ -1,0 +1,192 @@
+@use '../../styles/tokens' as *;
+
+// Paleta própria da página do WIE, inspirada nas cores das fotos:
+// o azul institucional do IEEE e o roxo da marca do WIE.
+$wie-blue: #1F4C8C;
+$wie-purple: #5B3170;
+
+.wie-page {
+  .section-title {
+    color: $ink;
+  }
+}
+
+.wie-hero {
+  padding-top: $space-2xl;
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, $wie-blue, $wie-purple) 1;
+
+  &__kicker {
+    font-size: 15px;
+    color: $wie-purple;
+    font-weight: 500;
+    margin: 0 0 14px;
+  }
+
+  h1 {
+    font-size: clamp(38px, 6vw, 54px);
+    margin-bottom: 22px;
+  }
+
+  &__lede {
+    font-size: 18px;
+    max-width: 60ch;
+  }
+}
+
+.wie-journey {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.wie-step {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 18px;
+
+  &__num {
+    font-family: $font-display;
+    font-size: 20px;
+    color: $wie-purple;
+  }
+
+  &__body {
+    h3 {
+      font-size: 19px;
+      font-family: $font-body;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    p {
+      font-size: 16px;
+      margin: 0;
+    }
+  }
+}
+
+.wie-award {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 26px;
+  background: $card;
+  border: 1px solid $line;
+  border-left: 3px solid $wie-purple;
+  border-radius: $radius;
+
+  &__badge {
+    font-size: 14px;
+    font-weight: 600;
+    color: $wie-purple;
+    white-space: nowrap;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 15.5px;
+    color: $ink-soft;
+
+    strong {
+      color: $ink;
+    }
+  }
+}
+
+.wie-projects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+
+  @media (max-width: $bp-mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wie-project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  background: $card;
+  border: 1px solid $line;
+  border-radius: $radius;
+
+  &__tag {
+    font-size: 12.5px;
+    color: $wie-blue;
+    background: rgba($wie-blue, 0.1);
+    padding: 3px 9px;
+    border-radius: 999px;
+    align-self: flex-start;
+  }
+
+  h3 {
+    font-size: 17px;
+    font-family: $font-body;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  p {
+    font-size: 14.5px;
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  &__link {
+    font-size: 14px;
+    color: $wie-purple;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &--pending {
+      color: $muted;
+      cursor: default;
+
+      &:hover {
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+.wie-mentions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wie-mention {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: $card;
+  border: 1px solid $line;
+  border-radius: $radius;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: $wie-blue;
+  }
+
+  &__source {
+    font-size: 13px;
+    color: $wie-blue;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  &__title {
+    font-size: 15px;
+    color: $ink;
+  }
+}

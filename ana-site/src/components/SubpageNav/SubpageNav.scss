@@ -1,0 +1,35 @@
+@use '../../styles/tokens' as *;
+
+.subpage-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba($bg, 0.9);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid $line;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  &__back {
+    font-family: $font-display;
+    font-size: 16px;
+    text-decoration: none;
+    color: $ink;
+
+    &:hover {
+      color: $accent;
+    }
+  }
+
+  &__label {
+    font-size: 14px;
+    color: $muted;
+    font-weight: 500;
+  }
+}

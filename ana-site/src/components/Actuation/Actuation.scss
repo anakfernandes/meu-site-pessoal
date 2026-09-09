@@ -87,3 +87,20 @@
     color: $ink-soft;
   }
 }
+
+.actuation-block__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+  font-size: 15px;
+  font-weight: 500;
+  color: $accent;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: $accent;
+  }
+}

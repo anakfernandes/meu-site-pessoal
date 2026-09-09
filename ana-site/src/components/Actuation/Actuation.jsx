@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './Actuation.scss';
 
 // Troque `photo` pelo caminho de uma imagem real quando tiver
@@ -7,25 +8,27 @@ const PLACES = [
     org: 'AJURCC',
     subtitle: 'Educação e cidadania',
     photo: '/images/ajurcc-em-poder-e-acao.jpeg',
-    text: 'Conte aqui um pouco mais sobre o seu trabalho na Associação de Juventudes Cultura e Cidadania — o que te motivou a começar, como é o dia a dia, alguma história marcante.',
+    text: 'Educadora social e professora de informática, com atuação no projeto Em Poder e Ação — já na sua 2ª edição, em diversas comunidades da Paraíba.',
     items: [
       'Educadora social',
       'Professora de informática básica, incluindo comunidades de povos originários na Paraíba',
       'Educadora do projeto Em Poder e Ação (2ª edição)',
       'Tutora de front-end em parceria com Softex e MCTI',
     ],
+    href: '/ajurcc',
   },
   {
     org: 'IEEE WIE UFCG',
     subtitle: 'Liderança estudantil',
     photo: '',
-    text: 'Conte aqui um pouco mais sobre sua trajetória no grupo Women in Engineering — o que aprendeu em cada etapa, projetos que conduziu, o que a experiência significou pra você.',
+    text: 'Três anos de atuação no grupo Women in Engineering do IEEE na UFCG, passando por diferentes responsabilidades até a presidência.',
     items: [
       'Webmaster',
       'Vice-presidente',
       'Presidente',
     ],
     ordered: true,
+    href: '/wie',
   },
 ];
 
@@ -63,6 +66,9 @@ export default function Actuation() {
                     ))}
                   </ul>
                 )}
+                <Link to={place.href} className="actuation-block__link">
+                  Ver página completa
+                </Link>
               </div>
             </div>
           </article>

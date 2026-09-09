@@ -1,0 +1,30 @@
+@use '../../styles/tokens' as *;
+
+.ajurcc-hero {
+  padding-top: $space-2xl;
+
+  &__kicker {
+    font-size: 15px;
+    color: $accent;
+    font-weight: 500;
+    margin: 0 0 14px;
+  }
+
+  h1 {
+    font-size: clamp(38px, 6vw, 54px);
+    margin-bottom: 22px;
+  }
+
+  &__lede {
+    font-size: 18px;
+    max-width: 60ch;
+  }
+}
+
+.ajurcc-story {
+  max-width: 62ch;
+
+  p {
+    font-size: 17px;
+  }
+}

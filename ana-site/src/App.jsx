@@ -1,29 +1,18 @@
-import Nav from './components/Nav/Nav';
-import Hero from './components/Hero/Hero';
-import Statement from './components/Statement/Statement';
-import Story from './components/Story/Story';
-import Actuation from './components/Actuation/Actuation';
-import Portfolio from './components/Portfolio/Portfolio';
-import Talks from './components/Talks/Talks';
-import Gallery from './components/Gallery/Gallery';
-import Quotes from './components/Quotes/Quotes';
-import Closing from './components/Closing/Closing';
-import Contact from './components/Contact/Contact';
+import { Routes, Route } from 'react-router-dom';
+import ScrollToTop from './components/ScrollToTop';
+import Home from './pages/Home/Home';
+import Ajurcc from './pages/Ajurcc/Ajurcc';
+import Wie from './pages/Wie/Wie';
 
 export default function App() {
   return (
     <>
-      <Nav />
-      <Hero />
-      <Statement />
-      <Story />
-      <Actuation />
-      <Portfolio />
-      <Talks />
-      <Gallery />
-      <Quotes />
-      <Closing />
-      <Contact />
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/ajurcc" element={<Ajurcc />} />
+        <Route path="/wie" element={<Wie />} />
+      </Routes>
     </>
   );
 }
