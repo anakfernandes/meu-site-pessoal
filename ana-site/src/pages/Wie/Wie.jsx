@@ -1,59 +1,61 @@
 import SubpageNav from '../../components/SubpageNav/SubpageNav';
 import OrgGallery from '../../components/OrgGallery/OrgGallery';
 import Contact from '../../components/Contact/Contact';
+import Reveal from '../../components/Reveal/Reveal';
 import './Wie.scss';
 
+// RASCUNHOS — a sequência de atividades por etapa é uma suposição razoável
+// com base no que apareceu nas fotos. Ajuste à vontade se a ordem real foi
+// diferente.
 const STEPS = [
   {
     title: 'Webmaster',
-    text: '[Conte como foi assumir esse primeiro papel: o que você fazia, o que aprendeu, algum projeto que tocou.]',
+    text: 'Comecei no grupo como webmaster, cuidando da presença digital do WIE UFCG e mantendo a comunicação do grupo em dia. Foi minha porta de entrada pra conhecer de perto o trabalho da diretoria e as ações que o grupo desenvolvia.',
   },
   {
     title: 'Vice-presidente',
-    text: '[Conte como foi a transição pra esse papel de mais responsabilidade — o que mudou na sua rotina e na forma de enxergar o grupo.]',
+    text: 'Como vice-presidente, passei a apoiar diretamente a gestão do grupo, ajudando a organizar atividades como o workshop de Power BI e as visitas à Casa da Criança Dr. João Moura.',
   },
   {
     title: 'Presidente',
-    text: '[Conte como foi liderar o grupo: principais projetos conduzidos, desafios, conquistas, o que você mais tem orgulho de ter feito.]',
+    text: 'Como presidente, liderei o grupo, representando o WIE UFCG em encontros como o Encontro Nacional de Ramos Estudantis do IEEE e conduzindo o projeto que nos rendeu o 2º lugar no concurso Casos de Sucesso, na categoria Projeto WIE.',
   },
 ];
 
-// Baseado no que aparece nas próprias fotos/slides — edite os textos e
-// adicione um `href` quando tiver um link (post, artigo, gravação etc).
 const PROJECTS = [
   {
     title: 'Visitas à Casa da Criança Dr. João Moura',
-    text: '[Conte mais sobre essa atividade: com que frequência, o que era feito nas visitas, o que isso significou pro grupo.]',
+    text: 'Atividade de ação social do grupo, com visitas periódicas à instituição, unindo voluntariado e aproximação com a comunidade.',
     tag: 'Ação social',
     href: '',
   },
   {
     title: 'Workshop de Power BI',
-    text: '[Descreva o workshop: pra quem foi, o que foi ensinado, quantas pessoas participaram.]',
+    text: 'Workshop voltado à capacitação em Power BI, promovido pelo grupo como parte das atividades de formação técnica.',
     tag: 'Capacitação',
     href: '',
   },
   {
     title: 'Apresentação sobre causas sociais apoiadas pelo grupo',
-    text: '[Conte em que evento essa apresentação aconteceu e quais causas foram destacadas.]',
+    text: 'Apresentação institucional sobre as causas sociais que o WIE UFCG apoia e como o grupo estrutura suas atividades de impacto.',
     tag: 'Apresentação',
     href: '',
   },
   {
     title: 'Evento com domos geodésicos — WIE UFCG e Engenheiras da Borborema',
-    text: '[Conte sobre essa parceria/evento: o que rolou, com quem, e por que foi especial.]',
+    text: 'Participação num evento em parceria com o grupo Engenheiras da Borborema, reunindo diferentes iniciativas de mulheres na engenharia.',
     tag: 'Parceria',
     href: '',
   },
   {
     title: 'Palestra sobre mulheres na inteligência artificial',
-    text: '[Descreva a palestra: tema abordado, público, sua participação.]',
+    text: 'Palestra sobre a presença e os desafios das mulheres na área de inteligência artificial.',
     tag: 'Palestra',
     href: '',
   },
   {
     title: 'Encontro de ramos estudantis do IEEE',
-    text: '[Conte sobre esse encontro nacional: quantos ramos estiveram presentes, o que foi discutido, o que você levou de aprendizado.]',
+    text: 'Encontro nacional que reuniu ramos estudantis do IEEE de diversas universidades brasileiras, um momento de troca entre grupos de todo o país.',
     tag: 'Encontro nacional',
     href: '',
   },
@@ -80,34 +82,41 @@ const PHOTOS = [
 
 export default function Wie() {
   return (
-    <div className="wie-page">
+    <div className="wie-page page-fade">
       <SubpageNav label="IEEE WIE UFCG" />
 
       <header className="wie-hero section">
         <div className="container">
-          <p className="wie-hero__kicker">IEEE Women in Engineering — UFCG</p>
-          <h1>IEEE WIE UFCG</h1>
-          <p className="wie-hero__lede">
-            [Escreva aqui uma introdução maior sobre sua passagem pelo WIE:
-            quando você entrou, o que te atraiu pro grupo, e o que esses três
-            anos representaram pra sua formação e sua visão sobre mulheres
-            na engenharia e na tecnologia.]
-          </p>
+          <Reveal>
+            <p className="wie-hero__kicker">IEEE Women in Engineering — UFCG</p>
+            <h1>IEEE WIE UFCG</h1>
+            <p className="wie-hero__lede">
+              {/* RASCUNHO — edite à vontade */}
+              Entrei pro grupo Women in Engineering do IEEE na UFCG movida
+              pela vontade de estar perto de outras mulheres da engenharia e
+              da tecnologia. Ao longo de três anos, passei por diferentes
+              papéis dentro do grupo até chegar à presidência — uma
+              experiência que uniu liderança, representatividade e ação
+              social dentro e fora da universidade.
+            </p>
+          </Reveal>
         </div>
       </header>
 
       <section className="section">
         <div className="container">
-          <h2 className="section-title">Minha trajetória</h2>
+          <Reveal><h2 className="section-title">Minha trajetória</h2></Reveal>
           <div className="wie-journey">
             {STEPS.map((step, i) => (
-              <article className="wie-step" key={step.title}>
-                <div className="wie-step__num">{i + 1}</div>
-                <div className="wie-step__body">
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </div>
-              </article>
+              <Reveal delay={i * 100} key={step.title}>
+                <article className="wie-step">
+                  <div className="wie-step__num">{i + 1}</div>
+                  <div className="wie-step__body">
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -115,39 +124,45 @@ export default function Wie() {
 
       <section className="section">
         <div className="container">
-          <div className="wie-award">
-            <span className="wie-award__badge">🏆 Reconhecimento</span>
-            <p className="wie-award__text">
-              2º lugar no concurso <strong>Casos de Sucesso</strong>, na
-              categoria <strong>Projeto WIE</strong>, pelo IEEE Seção
-              Nordeste Brasil.
+          <Reveal>
+            <div className="wie-award">
+              <span className="wie-award__badge">🏆 Reconhecimento</span>
+              <p className="wie-award__text">
+                2º lugar no concurso <strong>Casos de Sucesso</strong>, na
+                categoria <strong>Projeto WIE</strong>, pelo IEEE Seção
+                Nordeste Brasil.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <Reveal>
+            <h2 className="section-title">Projetos, palestras e apresentações</h2>
+            <p className="section-lede">
+              Algumas das atividades que fizeram parte da minha trajetória no grupo.
             </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <h2 className="section-title">Projetos, palestras e apresentações</h2>
-          <p className="section-lede">
-            Algumas das atividades que fizeram parte da minha trajetória no grupo.
-          </p>
+          </Reveal>
           <div className="wie-projects">
-            {PROJECTS.map((project) => (
-              <article className="wie-project-card" key={project.title}>
-                <span className="wie-project-card__tag">{project.tag}</span>
-                <h3>{project.title}</h3>
-                <p>{project.text}</p>
-                {project.href ? (
-                  <a href={project.href} target="_blank" rel="noopener noreferrer" className="wie-project-card__link">
-                    Ver mais
-                  </a>
-                ) : (
-                  <span className="wie-project-card__link wie-project-card__link--pending">
-                    Link em breve
-                  </span>
-                )}
-              </article>
+            {PROJECTS.map((project, i) => (
+              <Reveal delay={i * 80} key={project.title}>
+                <article className="wie-project-card">
+                  <span className="wie-project-card__tag">{project.tag}</span>
+                  <h3>{project.title}</h3>
+                  <p>{project.text}</p>
+                  {project.href ? (
+                    <a href={project.href} target="_blank" rel="noopener noreferrer" className="wie-project-card__link">
+                      Ver mais
+                    </a>
+                  ) : (
+                    <span className="wie-project-card__link wie-project-card__link--pending">
+                      Link em breve
+                    </span>
+                  )}
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -155,7 +170,7 @@ export default function Wie() {
 
       <section className="section">
         <div className="container">
-          <h2 className="section-title">Onde fui citada</h2>
+          <Reveal><h2 className="section-title">Onde fui citada</h2></Reveal>
           {MENTIONS.length > 0 ? (
             <div className="wie-mentions">
               {MENTIONS.map((mention) => (
@@ -172,17 +187,19 @@ export default function Wie() {
               ))}
             </div>
           ) : (
-            <p className="section-lede">
-              Espaço reservado pra matérias, posts ou páginas onde você foi
-              citada. Me manda os links quando tiver que eu já encaixo aqui.
-            </p>
+            <Reveal delay={80}>
+              <p className="section-lede">
+                Espaço reservado pra matérias, posts ou páginas onde você foi
+                citada. Me manda os links quando tiver que eu já encaixo aqui.
+              </p>
+            </Reveal>
           )}
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <h2 className="section-title">Registros</h2>
+          <Reveal><h2 className="section-title">Registros</h2></Reveal>
           <OrgGallery photos={PHOTOS} />
         </div>
       </section>

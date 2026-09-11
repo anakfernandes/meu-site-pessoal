@@ -6,13 +6,13 @@
 
     p {
       font-size: 17px;
+    }
 
-      &:first-child {
-        font-family: $font-display;
-        font-size: 22px;
-        line-height: 1.5;
-        color: $ink;
-      }
+    > .reveal:first-child p {
+      font-family: $font-display;
+      font-size: 22px;
+      line-height: 1.5;
+      color: $ink;
     }
   }
 }

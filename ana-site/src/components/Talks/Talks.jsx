@@ -1,3 +1,4 @@
+import Reveal from '../Reveal/Reveal';
 import './Talks.scss';
 
 const TALKS = [
@@ -36,29 +37,30 @@ export default function Talks() {
       <div className="container">
         <h2 className="section-title">Participações especiais</h2>
         <div className="talks__list">
-          {TALKS.map((talk) => (
-            <a
-              className="talk"
-              key={talk.title}
-              href={talk.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div className="talk__photo" aria-hidden={talk.photo ? undefined : 'true'}>
-                {talk.photo ? (
-                  <img src={talk.photo} alt={talk.title} />
-                ) : (
-                  <span>Imagem pendente</span>
-                )}
-              </div>
-              <div className="talk__meta">
-                <span className="talk__kind">{talk.kind}</span>
-                <span className="talk__year">{talk.year}</span>
-              </div>
-              <h3 className="talk__title">{talk.title}</h3>
-              <p className="talk__text">{talk.text}</p>
-              <span className="talk__cta">{talk.cta}</span>
-            </a>
+          {TALKS.map((talk, i) => (
+            <Reveal delay={i * 100} key={talk.title}>
+              <a
+                className="talk"
+                href={talk.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div className="talk__photo" aria-hidden={talk.photo ? undefined : 'true'}>
+                  {talk.photo ? (
+                    <img src={talk.photo} alt={talk.title} />
+                  ) : (
+                    <span>Imagem pendente</span>
+                  )}
+                </div>
+                <div className="talk__meta">
+                  <span className="talk__kind">{talk.kind}</span>
+                  <span className="talk__year">{talk.year}</span>
+                </div>
+                <h3 className="talk__title">{talk.title}</h3>
+                <p className="talk__text">{talk.text}</p>
+                <span className="talk__cta">{talk.cta}</span>
+              </a>
+            </Reveal>
           ))}
         </div>
       </div>

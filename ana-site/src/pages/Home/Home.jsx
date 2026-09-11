@@ -12,7 +12,7 @@ import Contact from '../../components/Contact/Contact';
 
 export default function Home() {
   return (
-    <>
+    <div className="page-fade">
       <Nav />
       <Hero />
       <Statement />
@@ -24,6 +24,6 @@ export default function Home() {
       <Quotes />
       <Closing />
       <Contact />
-    </>
+    </div>
   );
 }

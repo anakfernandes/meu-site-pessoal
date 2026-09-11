@@ -1,3 +1,4 @@
+import Reveal from '../Reveal/Reveal';
 import './Portfolio.scss';
 
 // Projetos de código — troque pelos seus repositórios reais.
@@ -85,8 +86,10 @@ export default function Portfolio() {
 
         <h3 className="portfolio__group-title">Projetos de código</h3>
         <div className="portfolio__grid">
-          {CODE_PROJECTS.map((project) => (
-            <ProjectCard project={project} key={project.title} />
+          {CODE_PROJECTS.map((project, i) => (
+            <Reveal delay={i * 80} key={project.title}>
+              <ProjectCard project={project} />
+            </Reveal>
           ))}
         </div>
 
@@ -94,8 +97,10 @@ export default function Portfolio() {
           Projetos sociais e comunitários
         </h3>
         <div className="portfolio__grid">
-          {COMMUNITY_PROJECTS.map((project) => (
-            <ProjectCard project={project} variant="community" key={project.title} />
+          {COMMUNITY_PROJECTS.map((project, i) => (
+            <Reveal delay={i * 80} key={project.title}>
+              <ProjectCard project={project} variant="community" />
+            </Reveal>
           ))}
         </div>
       </div>

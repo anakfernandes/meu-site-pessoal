@@ -1,3 +1,4 @@
+import Reveal from '../Reveal/Reveal';
 import './Gallery.scss';
 
 // Troque cada `src` por uma foto real em /public/images/ (ex: '/images/oficina-01.jpg').
@@ -20,17 +21,19 @@ export default function Gallery() {
           Alguns registros dos projetos e das comunidades por onde passei.
         </p>
         <div className="gallery__grid">
-          {PHOTOS.map((photo) => (
-            <figure className="gallery__item" key={photo.caption}>
-              {photo.src ? (
-                <img src={photo.src} alt={photo.alt} />
-              ) : (
-                <div className="gallery__placeholder" aria-hidden="true">
-                  <span>Foto pendente</span>
-                </div>
-              )}
-              <figcaption>{photo.caption}</figcaption>
-            </figure>
+          {PHOTOS.map((photo, i) => (
+            <Reveal delay={i * 60} key={photo.caption}>
+              <figure className="gallery__item">
+                {photo.src ? (
+                  <img src={photo.src} alt={photo.alt} />
+                ) : (
+                  <div className="gallery__placeholder" aria-hidden="true">
+                    <span>Foto pendente</span>
+                  </div>
+                )}
+                <figcaption>{photo.caption}</figcaption>
+              </figure>
+            </Reveal>
           ))}
         </div>
       </div>

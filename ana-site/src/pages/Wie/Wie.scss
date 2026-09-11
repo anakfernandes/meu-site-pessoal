@@ -103,11 +103,16 @@ $wie-purple: #5B3170;
   @media (max-width: $bp-mobile) {
     grid-template-columns: 1fr;
   }
+
+  > .reveal {
+    display: flex;
+  }
 }
 
 .wie-project-card {
   display: flex;
   flex-direction: column;
+  width: 100%;
   gap: 10px;
   padding: 22px;
   background: $card;

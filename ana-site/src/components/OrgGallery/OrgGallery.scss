@@ -12,12 +12,19 @@
 
 .org-gallery__item {
   margin: 0;
+  overflow: hidden;
+  border-radius: $radius;
 
   img {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: $radius;
+    transition: transform 0.5s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.06);
   }
 
   figcaption {

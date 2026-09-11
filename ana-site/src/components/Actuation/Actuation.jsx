@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Reveal from '../Reveal/Reveal';
 import './Actuation.scss';
 
 // Troque `photo` pelo caminho de uma imagem real quando tiver
@@ -37,8 +38,8 @@ export default function Actuation() {
     <section className="actuation section" id="atuacao">
       <h2 className="actuation__title section-title container">Minha atuação</h2>
       <div className="actuation__list">
-        {PLACES.map((place) => (
-          <article className="actuation-block" key={place.org}>
+        {PLACES.map((place, i) => (
+          <Reveal as="article" delay={i * 100} className="actuation-block" key={place.org}>
             <div className="container actuation-block__grid">
               <div className="actuation-block__photo">
                 {place.photo ? (
@@ -71,7 +72,7 @@ export default function Actuation() {
                 </Link>
               </div>
             </div>
-          </article>
+          </Reveal>
         ))}
       </div>
     </section>
