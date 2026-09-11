@@ -30,6 +30,7 @@
 }
 
 .project-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -38,6 +39,41 @@
   background: $card;
   border: 1px solid $line;
   border-radius: $radius;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  will-change: transform;
+  --spot-opacity: 0;
+
+  &:hover {
+    box-shadow: 0 16px 32px -18px rgba(#000, 0.28);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: $radius;
+    background: radial-gradient(
+      circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba($accent, 0.16),
+      transparent 60%
+    );
+    opacity: var(--spot-opacity, 0);
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+
+  &--community::before {
+    background: radial-gradient(
+      circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba($accent-blue, 0.16),
+      transparent 60%
+    );
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
 
   h3 {
     font-size: 17px;

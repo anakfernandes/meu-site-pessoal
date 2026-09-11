@@ -125,6 +125,12 @@ img {
   }
 }
 
+.accent-word {
+  font-family: $font-display;
+  font-style: italic;
+  color: $accent-warm;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
