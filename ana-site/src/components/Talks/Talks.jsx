@@ -1,66 +1,59 @@
-import Reveal from '../Reveal/Reveal';
-import './Talks.scss';
-
-const TALKS = [
-  {
-    year: '2026',
-    kind: 'Podcast',
-    title: 'Coffee Tech: IA Nossa de Cada Dia',
-    text: 'Apresentei uma solução desenvolvida em hackathon usando inteligência artificial.',
-    href: 'https://www.youtube.com/watch?v=JK_OAWVS5b4',
-    cta: 'Assistir no YouTube',
-    photo: '/images/podcast-coffee-tech.jpeg',
-  },
-  {
-    year: '2026',
-    kind: 'Bate-papo',
-    title: 'Vivência DevGirls — UNINASSAU Campina Grande',
-    text: 'Bate-papo sobre minha atuação em projetos de extensão voltados à inserção de mulheres na tecnologia, no encontro do grupo DevGirls – Mulheres na Tecnologia.',
-    href: 'https://www.uninassau.edu.br/noticias/alunas-universitarias-iniciam-grupo-feminino-na-area-da-tecnologia',
-    cta: 'Ler matéria',
-    photo: '',
-  },
-  {
-    year: '2026',
-    kind: 'Roda de conversa',
-    title: 'Como os jovens reescrevem sobre ancestralidade no mundo digital',
-    text: 'Roda de conversa no Acampamento Inclusivo, discutindo a relação entre juventude, ancestralidade e presença digital.',
-    href: 'https://www.instagram.com/p/DYmrQFAEaM3/',
-    cta: 'Ver no Instagram',
-    photo: '/images/roda-de-conversa.jpeg',
-  },
+import "./Talks.scss";
+const links = [
+  [
+    "Podcast · Coffee Tech",
+    "IA Nossa de Cada Dia",
+    "No Coffee Tech, contei como desenvolvemos uma solução com inteligência artificial durante um hackathon.",
+    "Assistir no YouTube",
+    "https://www.youtube.com/watch?v=JK_OAWVS5b4",
+    "/images/podcast-coffee-tech.jpeg",
+  ],
+  [
+    "Roda de conversa · Acampamento Inclusivo",
+    "Juventude e ancestralidade no mundo digital",
+    "Conversei com jovens sobre como a ancestralidade ganha novas formas de expressão nas redes.",
+    "Ver no Instagram",
+    "https://www.instagram.com/p/DYmrQFAEaM3/",
+    "/images/roda-de-conversa.jpeg",
+  ],
+  [
+    "Palestra e bate-papo · UNINASSAU",
+    "Abertura do DevGirls em Campina Grande",
+    "Na abertura do DevGirls, grupo criado por 24 estudantes da UNINASSAU, compartilhei minha experiência em projetos de extensão e os desafios que enfrentei como mulher na tecnologia.",
+    "Ler matéria de Renato Araújo",
+    "https://www.uninassau.edu.br/noticias/alunas-universitarias-iniciam-grupo-feminino-na-area-da-tecnologia",
+  ],
 ];
-
 export default function Talks() {
   return (
-    <section className="talks section" id="participacoes">
-      <div className="container">
-        <h2 className="section-title">Participações especiais</h2>
-        <div className="talks__list">
-          {TALKS.map((talk, i) => (
-            <Reveal delay={i * 100} key={talk.title}>
-              <a
-                className="talk"
-                href={talk.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div className="talk__photo" aria-hidden={talk.photo ? undefined : 'true'}>
-                  {talk.photo ? (
-                    <img src={talk.photo} alt={talk.title} />
-                  ) : (
-                    <span>Imagem pendente</span>
-                  )}
-                </div>
-                <div className="talk__meta">
-                  <span className="talk__kind">{talk.kind}</span>
-                  <span className="talk__year">{talk.year}</span>
-                </div>
-                <h3 className="talk__title">{talk.title}</h3>
-                <p className="talk__text">{talk.text}</p>
-                <span className="talk__cta">{talk.cta}</span>
-              </a>
-            </Reveal>
+    <section id="participacoes" className="media">
+      <div className="wide">
+        <div className="mediaHeading">
+          <h2>
+            Entrevistas e <em>eventos</em>
+          </h2>
+          <span>2026</span>
+        </div>
+        <div className="features">
+          {links.map(([kind, title, desc, cta, url, img], i) => (
+            <a key={title} href={url} target="_blank" rel="noopener noreferrer">
+              {img ? (
+                <img src={img} alt="" />
+              ) : (
+                <time dateTime="2026-03-10">
+                  <b>10</b>MAR 2026
+                </time>
+              )}
+              <div>
+                <span className="eyebrow">{kind}</span>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+                <strong>
+                  {i === 0 ? "▶  " : ""}
+                  {cta} ↗
+                </strong>
+              </div>
+            </a>
           ))}
         </div>
       </div>

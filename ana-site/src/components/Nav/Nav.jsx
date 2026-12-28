@@ -1,11 +1,11 @@
 import './Nav.scss';
 
 const LINKS = [
-  { href: '#historia', label: 'História' },
+  { href: '#participacoes', label: 'Entrevistas e eventos' },
   { href: '#atuacao', label: 'Atuação' },
-  { href: '#portfolio', label: 'Portfólio' },
-  { href: '#participacoes', label: 'Participações' },
+  { href: '#portfolio', label: 'Projetos' },
   { href: '#galeria', label: 'Galeria' },
+  { href: '#historia', label: 'História' },
   { href: '#contato', label: 'Contato' },
 ];
 

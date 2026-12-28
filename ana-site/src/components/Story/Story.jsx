@@ -35,8 +35,7 @@ export default function Story() {
           </Reveal>
           <Reveal delay={320}>
             <p>
-              Hoje, sigo dividindo meu tempo entre o código e a comunidade —
-              porque aprendi que uma coisa alimenta a outra.
+              Hoje, sou bolsista de PDI na Kunumi Colab, na UFCG. No Agents4Good, desenvolvo um chatbot sobre política com a equipe de Cidadania Digital.
             </p>
           </Reveal>
         </div>

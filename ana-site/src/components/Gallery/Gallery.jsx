@@ -1,42 +1,94 @@
-import Reveal from '../Reveal/Reveal';
-import './Gallery.scss';
-
-// Troque cada `src` por uma foto real em /public/images/ (ex: '/images/oficina-01.jpg').
-// O `alt` deve descrever a cena para quem usa leitor de tela.
-const PHOTOS = [
-  { src: '', alt: 'Oficina de informática básica em comunidade da Paraíba', caption: 'Oficina de informática básica' },
-  { src: '', alt: 'Ana ministrando aula em comunidade de povos originários', caption: 'Aula em comunidade indígena' },
-  { src: '', alt: 'Equipe do projeto Em Poder e Ação', caption: 'Projeto Em Poder e Ação' },
-  { src: '', alt: 'Turma de tutoria de front-end', caption: 'Trilha de front-end — Softex/MCTI' },
-  { src: '', alt: 'Ana como presidente do IEEE WIE UFCG', caption: 'IEEE WIE UFCG' },
-  { src: '', alt: 'Bate-papo no evento DevGirls da UNINASSAU', caption: 'DevGirls — UNINASSAU' },
-];
-
-export default function Gallery() {
+import { useRef, useState } from "react";
+import WIE from "../../WiePhotos";
+import AJ from "../../AjurccPhotos";
+import "./Gallery.scss";
+const defaults = {
+  Todas: [AJ[6], WIE[9], AJ[17], WIE[11], AJ[0], WIE[6], ...AJ, ...WIE],
+  "Em Poder e Ação e AJURCC": AJ,
+  "IEEE WIE": WIE,
+};
+defaults.Todas = [...new Set(defaults.Todas)];
+export default function Gallery({ albums }) {
+  const groups = albums
+    ? { Todas: Object.values(albums).flat(), ...albums }
+    : defaults;
+  const [group, select] = useState("Todas"),
+    [limit, show] = useState(6),
+    [index, set] = useState(0);
+  const dialog = useRef(null),
+    photos = groups[group],
+    active = photos[index];
+  const step = (d) => set((i) => (i + d + photos.length) % photos.length);
   return (
-    <section className="gallery section" id="galeria">
-      <div className="container">
-        <h2 className="section-title">Galeria</h2>
-        <p className="section-lede">
-          Alguns registros dos projetos e das comunidades por onde passei.
-        </p>
-        <div className="gallery__grid">
-          {PHOTOS.map((photo, i) => (
-            <Reveal delay={i * 60} key={photo.caption}>
-              <figure className="gallery__item">
-                {photo.src ? (
-                  <img src={photo.src} alt={photo.alt} />
-                ) : (
-                  <div className="gallery__placeholder" aria-hidden="true">
-                    <span>Foto pendente</span>
-                  </div>
-                )}
-                <figcaption>{photo.caption}</figcaption>
-              </figure>
-            </Reveal>
-          ))}
-        </div>
+    <section id="galeria" className="album wide">
+      <h2>
+        Projetos em <em>fotos</em>
+      </h2>
+      <div className="filters">
+        {Object.keys(groups).map((name) => (
+          <button
+            key={name}
+            aria-pressed={group === name}
+            onClick={() => {
+              select(name);
+              show(6);
+              set(0);
+            }}
+          >
+            {name} · {groups[name].length}
+          </button>
+        ))}
       </div>
+      <div className="tiles">
+        {photos.slice(0, limit).map(({ src, alt, caption }, i) => (
+          <button
+            key={src}
+            onClick={() => {
+              set(i);
+              dialog.current.showModal();
+            }}
+          >
+            <img src={src} loading="lazy" alt={alt} />
+            <span>{caption}</span>
+          </button>
+        ))}
+      </div>
+      {photos.length > limit && (
+        <button className="more" onClick={() => show(limit + 6)}>
+          Ver mais fotos ↓
+        </button>
+      )}
+      <dialog
+        ref={dialog}
+        aria-label="Foto ampliada"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") step(-1);
+          if (e.key === "ArrowRight") step(1);
+        }}
+        onClick={(e) => {
+          if (e.target === dialog.current) dialog.current.close();
+        }}
+      >
+        <button
+          className="close"
+          aria-label="Fechar"
+          onClick={() => dialog.current.close()}
+        >
+          ×
+        </button>
+        <img src={active.src} alt={active.alt} />
+        <div>
+          <button aria-label="Anterior" onClick={() => step(-1)}>
+            ←
+          </button>
+          <span aria-live="polite">
+            {index + 1} / {photos.length} · {active.caption}
+          </span>
+          <button aria-label="Próxima" onClick={() => step(1)}>
+            →
+          </button>
+        </div>
+      </dialog>
     </section>
   );
 }

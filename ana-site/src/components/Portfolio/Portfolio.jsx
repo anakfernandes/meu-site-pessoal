@@ -1,141 +1,58 @@
-import { useRef } from 'react';
-import Reveal from '../Reveal/Reveal';
-import './Portfolio.scss';
+import { Link } from "react-router-dom";
+import "./Portfolio.scss";
 
-// Projetos de código — troque pelos seus repositórios reais.
-// `href` vazio mostra "Em breve" no lugar do link.
-const CODE_PROJECTS = [
+const projects = [
   {
-    title: 'Nome do projeto',
-    text: 'Descreva em uma ou duas frases o que o projeto faz e quais tecnologias você usou.',
-    tags: ['React', 'Node.js'],
-    href: '',
+    name: "Agents4Good",
+    partners: "Kunumi",
+    text: "Na equipe de Cidadania Digital, desenvolvo um chatbot sobre política. Uso Python e LangGraph para conectar as perguntas dos usuários a informações de documentos.",
+    path: "/kunumi",
+    label: "Conhecer o projeto",
   },
   {
-    title: 'Nome do projeto',
-    text: 'Descreva em uma ou duas frases o que o projeto faz e quais tecnologias você usou.',
-    tags: ['Python'],
-    href: '',
+    name: "Bolsa Futuro Digital",
+    partners: "Softex, MCTI e AJURCC",
+    text: "Fui tutora de duas turmas de desenvolvimento front-end. Acompanhei os alunos dos primeiros exercícios de lógica à criação de páginas interativas com JavaScript.",
+    url: "https://github.com/anakfernandes/Bolsa-Futuro-Digital-Trilha--Front-End",
+    label: "Ver exercícios",
   },
   {
-    title: 'Solução do hackathon',
-    text: 'Descreva a solução de IA apresentada no podcast Coffee Tech: IA Nossa de Cada Dia.',
-    tags: ['IA'],
-    href: '',
-  },
-];
-
-// Projetos sociais e comunitários — troque pelas informações reais de cada um.
-const COMMUNITY_PROJECTS = [
-  {
-    title: 'Em Poder e Ação — 2ª edição',
-    text: 'Descreva o impacto do projeto: quantas pessoas participaram, o que foi trabalhado, resultados alcançados.',
-    tags: ['AJURCC'],
-    href: '',
+    name: "Em Poder e Ação 1",
+    partners: "AJURCC · Paraíba",
+    text: "Na primeira edição, levamos oficinas de informática básica a cinco comunidades da Paraíba. Entre as turmas que acompanhei como educadora estava a de mulheres quilombolas de Santa Cruz, em Boa Vista.",
+    path: "/ajurcc#em-poder-1",
+    label: "Conhecer a primeira edição",
   },
   {
-    title: 'Oficinas de informática em comunidades indígenas',
-    text: 'Descreva as oficinas: comunidades atendidas, conteúdo ensinado, resultados observados.',
-    tags: ['Educação'],
-    href: '',
-  },
-  {
-    title: 'Trilha de front-end — Softex/MCTI',
-    text: 'Descreva a trilha que você tutorou: número de turmas, conteúdo, projetos finais dos alunos.',
-    tags: ['Tutoria'],
-    href: '',
+    name: "Em Poder e Ação 2",
+    partners: "AJURCC · Campina Grande",
+    text: "Na segunda edição, concentramos as atividades em Campina Grande. Trabalhei com jovens e mulheres negras em oficinas de informática e rodas de conversa sobre direitos, ancestralidade e inclusão digital.",
+    path: "/ajurcc#em-poder-2",
+    label: "Conhecer a segunda edição",
   },
 ];
-
-function ProjectCard({ project, variant }) {
-  const ref = useRef(null);
-
-  const handleMove = (e) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const node = ref.current;
-    if (!node) return;
-    const rect = node.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const px = x / rect.width;
-    const py = y / rect.height;
-    const rotateX = (0.5 - py) * 10;
-    const rotateY = (px - 0.5) * 10;
-    node.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-    node.style.setProperty('--spot-x', `${px * 100}%`);
-    node.style.setProperty('--spot-y', `${py * 100}%`);
-    node.style.setProperty('--spot-opacity', '1');
-  };
-
-  const handleLeave = () => {
-    const node = ref.current;
-    if (!node) return;
-    node.style.transform = '';
-    node.style.setProperty('--spot-opacity', '0');
-  };
-
-  return (
-    <article
-      ref={ref}
-      className={`project-card${variant ? ` project-card--${variant}` : ''}`}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-    >
-      <h3>{project.title}</h3>
-      <p>{project.text}</p>
-      <div className="project-card__tags">
-        {project.tags.map((tag) => (
-          <span key={tag}>{tag}</span>
-        ))}
-      </div>
-      {project.href ? (
-        <a
-          className="project-card__link"
-          href={project.href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Ver projeto
-        </a>
-      ) : (
-        <span className="project-card__link project-card__link--pending">
-          Link em breve
-        </span>
-      )}
-    </article>
-  );
-}
 
 export default function Portfolio() {
   return (
-    <section className="portfolio section" id="portfolio">
-      <div className="container">
-        <h2 className="section-title">Portfólio</h2>
-        <p className="section-lede">
-          Uma seleção de projetos de código e de projetos sociais que fazem
-          parte da minha trajetória.
-        </p>
-
-        <h3 className="portfolio__group-title">Projetos de código</h3>
-        <div className="portfolio__grid">
-          {CODE_PROJECTS.map((project, i) => (
-            <Reveal delay={i * 80} key={project.title}>
-              <ProjectCard project={project} />
-            </Reveal>
-          ))}
-        </div>
-
-        <h3 className="portfolio__group-title portfolio__group-title--spaced">
-          Projetos sociais e comunitários
-        </h3>
-        <div className="portfolio__grid">
-          {COMMUNITY_PROJECTS.map((project, i) => (
-            <Reveal delay={i * 80} key={project.title}>
-              <ProjectCard project={project} variant="community" />
-            </Reveal>
-          ))}
-        </div>
-      </div>
+    <section className="work wide" id="portfolio">
+      <h2>Projetos</h2>
+      {projects.map(({ name, partners, text, path, url, label }) => (
+        <article key={name}>
+          <div>
+            <span className="eyebrow">{partners}</span>
+            <h3>{name}</h3>
+          </div>
+          <div>
+            <p>{text}</p>
+            {path && <Link to={path}>{label} →</Link>}
+            {url && (
+              <a href={url} target="_blank" rel="noopener noreferrer">
+                {label} ↗
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
     </section>
   );
 }

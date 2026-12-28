@@ -1,44 +1,49 @@
-import './Hero.scss';
-
+import { useState } from "react";
+import WIE from "../../WiePhotos";
+import AJ from "../../AjurccPhotos";
+import "./Hero.scss";
+const slides = [WIE[1], AJ[17], WIE[10], AJ[6]];
 export default function Hero() {
+  const [idx, set] = useState(0);
+  const slide = slides[idx];
   return (
-    <header className="hero" id="topo">
-      <div className="hero__shapes" aria-hidden="true">
-        <span className="hero__blob hero__blob--a" />
-        <span className="hero__blob hero__blob--b" />
-      </div>
-
-      <div className="container hero__content">
-        <p className="hero__kicker">Olá, eu sou</p>
-
-        <h1 className="hero__name">
-          Ana Fernandes
-          <svg
-            className="hero__underline"
-            viewBox="0 0 320 20"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path d="M4 14 Q 80 2, 160 13 T 316 12" />
-          </svg>
-        </h1>
-
-        <p className="hero__lede">
-          Estudante de Ciência da Computação, educadora social e apaixonada
-          por levar tecnologia a <span className="accent-word">quem mais precisa dela</span>.
-        </p>
-
-        <div className="hero__links">
-          <a className="btn btn--primary" href="mailto:anakethylenfernandes@gmail.com">
-            Enviar e-mail
-          </a>
-          <a className="btn" href="https://www.linkedin.com/in/akfernandes/" target="_blank" rel="noopener noreferrer">
-            LinkedIn
-          </a>
-          <a className="btn" href="https://github.com/anakfernandes" target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
+    <header className="cover" id="topo">
+      <div className="wide split">
+        <div>
+          <span className="eyebrow">Campina Grande · Paraíba</span>
+          <h1>
+            Ana <em>Fernandes</em>
+          </h1>
+          <p>
+            Comecei ensinando informática em comunidades da Paraíba. Hoje,
+            desenvolvo agentes de IA para cidadania digital na{" "}
+            <b>Kunumi Colab</b> e estudo Ciência da Computação na <b>UFCG</b>.
+          </p>
+          <div className="calls">
+            <a href="#participacoes">
+              Entrevistas e eventos <span>↓</span>
+            </a>
+            <a href="#galeria">Ver fotos ↗</a>
+          </div>
         </div>
+        <figure className="cover-photo">
+          <img key={idx} src={slide.src} alt={slide.alt} />
+          <figcaption aria-live="polite">
+            <span>0{idx + 1} / 04</span>
+            {slide.caption}
+          </figcaption>
+          <div>
+            {[-1, 1].map((d) => (
+              <button
+                key={d}
+                aria-label={d < 0 ? "Foto anterior" : "Próxima foto"}
+                onClick={() => set((idx + 4 + d) % 4)}
+              >
+                {d < 0 ? "←" : "→"}
+              </button>
+            ))}
+          </div>
+        </figure>
       </div>
     </header>
   );

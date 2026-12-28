@@ -63,22 +63,9 @@ const PROJECTS = [
 
 // Espaço pra links de matérias, posts ou páginas onde você foi citada.
 // Adicione um objeto pra cada menção: { title, source, href }.
-const MENTIONS = [];
 
-const PHOTOS = [
-  { src: '/images/wie/bandeiras-wie-varias-universidades.jpeg', alt: 'Bandeiras do WIE de diversas universidades brasileiras', caption: 'Bandeiras do WIE de várias universidades' },
-  { src: '/images/wie/apresentacao-causas-sociais.jpeg', alt: 'Apresentação sobre causas sociais apoiadas pelo grupo', caption: 'Apresentação sobre causas sociais' },
-  { src: '/images/wie/apresentacao-casa-da-crianca-power-bi.jpeg', alt: 'Slide sobre visitas à Casa da Criança Dr. João Moura e workshop de Power BI', caption: 'Visitas à Casa da Criança e workshop de Power BI' },
-  { src: '/images/wie/photobooth-ieee.jpeg', alt: 'Ana e colega em photobooth do IEEE', caption: 'Evento IEEE' },
-  { src: '/images/wie/photobooth-ieee-solo.jpeg', alt: 'Ana em photobooth do IEEE', caption: 'Evento IEEE' },
-  { src: '/images/wie/oficina-comunidade-escola.jpeg', alt: 'Grupo do WIE UFCG em atividade com bandeiras do IEEE em escola', caption: 'Atividade em escola, com a Universidade Federal de Campina Grande' },
-  { src: '/images/wie/apresentacao-ingenheiras-borborema.jpeg', alt: 'Apresentação do grupo Ingenheiras da Borborema', caption: 'Ingenheiras da Borborema' },
-  { src: '/images/wie/domo-geodesico-ieee.jpeg', alt: 'Grupo em frente a domo geodésico com bandeiras do IEEE e da UFCG', caption: 'Evento com domos geodésicos' },
-  { src: '/images/wie/domo-geodesico-grupo.jpeg', alt: 'Grupo das Ingenheiras da Borborema em frente a domo geodésico', caption: 'Ingenheiras da Borborema' },
-  { src: '/images/wie/premio-casos-de-sucesso.jpeg', alt: 'Certificado de 2º lugar no concurso Casos de Sucesso, categoria Projeto WIE', caption: '2º lugar — Casos de Sucesso, categoria Projeto WIE' },
-  { src: '/images/wie/encontro-nacional-ramos-ieee.jpeg', alt: 'Grande grupo com bandeiras de diversos ramos estudantis do IEEE', caption: 'Encontro de ramos estudantis do IEEE' },
-  { src: '/images/wie/palestra-mulheres-ia.jpeg', alt: 'Grupo com bandeiras do WIE UFCG e do IEEE em palestra sobre mulheres na IA', caption: 'Palestra sobre mulheres na IA' },
-];
+
+import PHOTOS from '../../WiePhotos';
 
 export default function Wie() {
   return (
@@ -156,11 +143,7 @@ export default function Wie() {
                     <a href={project.href} target="_blank" rel="noopener noreferrer" className="wie-project-card__link">
                       Ver mais
                     </a>
-                  ) : (
-                    <span className="wie-project-card__link wie-project-card__link--pending">
-                      Link em breve
-                    </span>
-                  )}
+                  ) : null}
                 </article>
               </Reveal>
             ))}
@@ -168,34 +151,7 @@ export default function Wie() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <Reveal><h2 className="section-title">Onde fui citada</h2></Reveal>
-          {MENTIONS.length > 0 ? (
-            <div className="wie-mentions">
-              {MENTIONS.map((mention) => (
-                <a
-                  className="wie-mention"
-                  key={mention.title}
-                  href={mention.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="wie-mention__source">{mention.source}</span>
-                  <span className="wie-mention__title">{mention.title}</span>
-                </a>
-              ))}
-            </div>
-          ) : (
-            <Reveal delay={80}>
-              <p className="section-lede">
-                Espaço reservado pra matérias, posts ou páginas onde você foi
-                citada. Me manda os links quando tiver que eu já encaixo aqui.
-              </p>
-            </Reveal>
-          )}
-        </div>
-      </section>
+
 
       <section className="section">
         <div className="container">

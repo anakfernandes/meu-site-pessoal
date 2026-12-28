@@ -1,52 +1,98 @@
-@use '../../styles/tokens' as *;
-
-.gallery__grid {
+.album {
+  padding: 56px 0 80px;
+}
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.album .filters button,
+.album .more {
+  padding: 9px 17px;
+  border-radius: 28px;
+  border: 1px solid #96af9d;
+  font-size: 14px;
+}
+.album .filters button[aria-pressed="true"],
+.album .more:hover {
+  background: #164833;
+  color: white;
+}
+.album .more {
+  display: block;
+  margin: 25px auto 0;
+}
+.tiles {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-
-  @media (max-width: $bp-mobile) {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  gap: 26px 18px;
 }
-
-.gallery__item {
-  margin: 0;
-  overflow: hidden;
-  border-radius: $radius;
-
-  img {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border-radius: $radius;
-    transition: transform 0.5s ease;
-  }
-
-  &:hover img {
-    transform: scale(1.06);
-  }
-
-  figcaption {
-    margin-top: 8px;
-    font-size: 13px;
-    color: $muted;
-  }
+.tiles button {
+  text-align: left;
+  align-self: start;
 }
-
-.gallery__placeholder {
-  aspect-ratio: 4 / 5;
-  border-radius: $radius;
-  background: $bg-alt;
-  border: 1px dashed $line;
+.tiles img {
+  width: 100%;
+  aspect-ratio: 1.35;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: filter 0.25s;
+}
+.tiles button:hover img {
+  filter: brightness(0.82);
+}
+.tiles span {
+  display: block;
+  font-size: 15px;
+  margin-top: 8px;
+}
+.album dialog {
+  border: 0;
+  background: #092e24;
+  color: white;
+  padding: 10px;
+  border-radius: 12px;
+  max-width: 95vw;
+}
+.album dialog::backdrop {
+  background: #031b16e8;
+}
+.album dialog img {
+  max-height: 72vh;
+  max-width: 88vw;
+  object-fit: contain;
+  margin: auto;
+}
+.album dialog div {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   text-align: center;
-  padding: 12px;
-
-  span {
+  padding-top: 10px;
+  gap: 12px;
+}
+.album dialog .close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (max-width: 680px) {
+  .tiles {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 10px;
+  }
+  .tiles span {
     font-size: 13px;
-    color: $muted;
+  }
+  .album .filters button {
+    font-size: 13px;
+    padding: 7px 11px;
+  }
+  .album dialog div {
+    font-size: 13px;
   }
 }
